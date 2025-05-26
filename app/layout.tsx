@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import Navbar from "@/components/Navbar";
+import SideBar from "@/components/sideBar";
 
 export const metadata: Metadata = {
   title: "Dyb Admin",
@@ -13,7 +15,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`antialiased`}>{children}</body>
+      <body className={`antialiased`}>
+        <Navbar />
+        <main className="flex">
+          <SideBar />
+          <div className="w-full">{children}</div>
+        </main>
+      </body>
     </html>
   );
 }

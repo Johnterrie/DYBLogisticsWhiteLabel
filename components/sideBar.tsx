@@ -13,7 +13,10 @@ function SideBar() {
   const pathName = usePathname();
   return (
     <>
-      <nav className="border border-shade-gray/50 min-w-fit min-h-[100dvh] p-5 hidden md:flex flex-col gap-5">
+      <nav
+        className="fixed bg-background h-full border border-shade-gray/50 min-w-fit 
+       p-5 hidden md:flex flex-col gap-5"
+      >
         <Link
           href={"/dashboard"}
           className={`${

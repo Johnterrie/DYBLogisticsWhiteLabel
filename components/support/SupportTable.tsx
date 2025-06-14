@@ -371,6 +371,7 @@ function SupportTable() {
               data={submittedTickets}
               columnOrder={["createdAt", "ticketId", "subject", "status"]}
               actions={true}
+              type="tickets"
             />
           </div>
         )}

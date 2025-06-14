@@ -16,11 +16,17 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`antialiased`}>
-        <Navbar />
-        <main className="flex">
-          <SideBar />
-          <div className="w-full">{children}</div>
-        </main>
+        <div className="md:h-screen md:flex flex-col">
+          <Navbar />
+          <div className="md:flex md:h-[calc(100vh-80px)] md:mt-[80px]">
+            <div className="hidden md:block md:w-[20%] lg:w-[15%] relative">
+              <SideBar />
+            </div>
+            <main className="md:flex-1 md:overflow-y-auto md:max-w-[75%] lg:max-w-[80%] xl:max-w-[85%] md:p-3 ml-auto">
+              {children}
+            </main>
+          </div>
+        </div>
       </body>
     </html>
   );

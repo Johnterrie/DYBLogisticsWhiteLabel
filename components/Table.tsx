@@ -5,13 +5,76 @@ interface TableProps<T> {
   data: T[];
   columnOrder: Array<keyof T & string>;
   actions?: boolean;
+  type?: string;
 }
 
 const Table = <T extends { id: number }>({
   data,
   columnOrder,
   actions = false,
+  type = "tickets",
 }: TableProps<T>) => {
+  const getHeaderLabel = (key: string) => {
+    if (type === "tickets") {
+      switch (key) {
+        case "createdAt":
+          return "Date";
+        case "ticketId":
+          return "Ticket ID";
+        case "status":
+          return (
+            <span className="flex items-center gap-1">
+              Status
+              <TiArrowSortedDown className="text-primary text-lg" />
+            </span>
+          );
+        default:
+          return key.replace(/_/g, " ");
+      }
+    } else if (type === "payments") {
+      switch (key) {
+        case "createdAt":
+          return "Date";
+        case "method":
+          return "Payment Method";
+        case "transactionID":
+          return "Transaction ID";
+        case "status":
+          return (
+            <span className="flex items-center gap-1">
+              Status
+              <TiArrowSortedDown className="text-primary text-lg" />
+            </span>
+          );
+        default:
+          return key.replace(/_/g, " ");
+      }
+    }
+    return key;
+  };
+
+  const renderCellContent = (key: string, value: any) => {
+    if (key === "status") {
+      let color = "text-gray-500";
+
+      if (type === "tickets") {
+        color = value === "Open" ? "text-yellow-500" : "text-green-500";
+      } else if (type === "payments") {
+        if (value === "Pending") color = "text-yellow-500";
+        else if (value === "Successful") color = "text-green-500";
+        else color = "text-red-500";
+      }
+
+      return (
+        <span className={`px-2 py-1 rounded-full text-sm ${color}`}>
+          {String(value)}
+        </span>
+      );
+    }
+
+    return String(value);
+  };
+
   return (
     <div className="w-full overflow-x-auto rounded-lg">
       <table className="w-full min-w-full">
@@ -22,18 +85,7 @@ const Table = <T extends { id: number }>({
                 key={key}
                 className="px-6 py-4 text-left text-sm font-semibold text-primary capitalize"
               >
-                {key === "createdAt" ? (
-                  "Date"
-                ) : key === "ticketId" ? (
-                  "Ticket ID"
-                ) : key === "status" ? (
-                  <span className="flex items-center gap-1">
-                    Status
-                    <TiArrowSortedDown className="text-primary text-lg" />
-                  </span>
-                ) : (
-                  key.replace(/_/g, " ")
-                )}
+                {getHeaderLabel(key)}
               </th>
             ))}
             {actions && (
@@ -54,19 +106,7 @@ const Table = <T extends { id: number }>({
                   key={`${item.id}-${key}`}
                   className="px-6 py-4 text-sm text-shade-gray whitespace-nowrap"
                 >
-                  {key === "status" ? (
-                    <span
-                      className={`px-2 py-1 rounded-full text-sm ${
-                        String(item[key]) === "Open"
-                          ? "text-yellow-500"
-                          : "text-green-500"
-                      }`}
-                    >
-                      {String(item[key])}
-                    </span>
-                  ) : (
-                    String(item[key])
-                  )}
+                  {renderCellContent(key, item[key])}
                 </td>
               ))}
               {actions && (

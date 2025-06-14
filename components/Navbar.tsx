@@ -21,7 +21,7 @@ function Navbar() {
   const pathName = usePathname();
   return (
     <>
-      <nav className="sticky md:static top-0 left-0 z-[50] bg-white w-full p-5 md:border-b border-b-shade-gray/40 flex flex-col gap-3 overflow-x-hidden">
+      <nav className="sticky md:fixed top-0 left-0 z-[50] bg-white w-full p-5 md:border-b border-b-shade-gray/40 flex flex-col gap-3 overflow-x-hidden">
         <div className="max-cont flex items-center justify-between">
           <Image
             alt="logo"

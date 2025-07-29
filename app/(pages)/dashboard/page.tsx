@@ -1,14 +1,24 @@
-function dashboard() {
+import React from 'react'
+import AccountSummary from '../../../components/sections/accountSummary/AccountSummary';
+import ShipmentSummary from '../../../components/sections/shipmentSummary/ShipmentSummary';
+import DashBoardHeadLine from '../../../components/sections/dashboardHeadline/DashboardHeadline';
+import ActivityFeed from '../../../components/dashboard/activityFeeds/ActivityFeeds';
+import ButtonGroup from '../../../components/sections/buttonGroup/ButtonGroup';
+
+const page = () => {
   return (
-    <>
-      <section className="w-full p-5">
-        <header className="">
-          {/* welcome message */}
-          <h1 className="text-lg md:text-xl font-bold">Hello Charles</h1>
-        </header>
-      </section>
-    </>
-  );
+    <div className='lg:px-30'>
+        <DashBoardHeadLine />
+        <AccountSummary />
+        <ShipmentSummary />
+        <div>
+        <ActivityFeed />
+        </div>
+        <div>
+          <ButtonGroup />
+        </div>
+    </div>
+  )
 }
 
-export default dashboard;
+export default page

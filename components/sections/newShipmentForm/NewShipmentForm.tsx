@@ -63,7 +63,7 @@ const NewShipmentForm = () => {
   <div className="flex items-center gap-6 mt-8">
     {/* Ongoing */}
     <div className="flex items-center">
-      <div className="w-4 h-4 rounded-full bg-[#FD4A09] mr-2"></div>
+      <div className="w-4 h-4 rounded-full bg-primary mr-2"></div>
       <span className="text-gray-800 font-medium">Ongoing</span>
     </div>
 

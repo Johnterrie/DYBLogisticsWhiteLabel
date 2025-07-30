@@ -1,12 +1,12 @@
-import DeliveredShipmentFeed from '@/components/sections/deliveredShipment/DeliveredShipment'
-import React from 'react'
+import DeliveredShipmentFeed from "@/components/shipment/deliveredShipment/DeliveredShipment";
+import React from "react";
 
 const page = () => {
   return (
-    <div>
-        <DeliveredShipmentFeed />
+    <div className="lg:px-10">
+      <DeliveredShipmentFeed />
     </div>
-  )
-}
+  );
+};
 
-export default page
+export default page;

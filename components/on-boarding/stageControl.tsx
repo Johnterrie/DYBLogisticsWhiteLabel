@@ -5,6 +5,7 @@ import { FaChevronDown } from "react-icons/fa";
 import { FaPen } from "react-icons/fa6";
 import Toggle from "../Toggle";
 import GetStarted from "./stages/getStarted";
+import CompletionLoader from "./CompletionLoader";
 import { useRouter } from "next/navigation";
 function StageControl() {
   const [stageNumber, setStageNumber] = useState(0);
@@ -281,6 +282,18 @@ function StageControl() {
 
   const router = useRouter();
 
+  // Handle navigation when onboarding is complete
+  useEffect(() => {
+    if (stageNumber === 6) {
+      setTimeout(() => {
+        router.push("/login");
+      }, 3000);
+    }
+  }, [stageNumber, router]);
+
+  if (stageNumber > 5) {
+    return <CompletionLoader />;
+  }
   return (
     <>
       {stageNumber === 4 ||
@@ -290,9 +303,7 @@ function StageControl() {
               onClick={() => {
                 setStageNumber((prev) => {
                   if (prev === 5) {
-                    // redirect to login
-                    router.push("/login");
-                    return 5;
+                    return 6; // This will trigger the useEffect above
                   }
                   return prev + 1;
                 });
@@ -306,7 +317,7 @@ function StageControl() {
           </>
         ))}
       <BoxLayout
-        stage={stageNumber}
+        stage={stageNumber < 5 ? stageNumber : 5}
         buttonText={stageNumber === 0 ? "Get Started" : "Next"}
         handleGoBack={() =>
           setStageNumber((prev) => {
@@ -319,9 +330,7 @@ function StageControl() {
         handleStageChange={() =>
           setStageNumber((prev) => {
             if (prev === 5) {
-              // redirect to login
-              router.push("/login");
-              return 5;
+              return 6; // This will trigger the useEffect above
             }
             return prev + 1;
           })

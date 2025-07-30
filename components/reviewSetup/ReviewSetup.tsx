@@ -1,15 +1,13 @@
-"use client"
-import PendingStatus from '../../components/sections/kycProfileHeader/PendingStatus'
-import ReviewCollapseCard from '../sections/reviewCollapseCard/ReviewCollapseCard'
-import React from 'react'
+"use client";
+import ReviewCollapseCard from "./reviewCollapseCard/ReviewCollapseCard";
+import React from "react";
 
 const ReviewSetup = () => {
   return (
     <div>
-        <PendingStatus />
-        <ReviewCollapseCard />
+      <ReviewCollapseCard />
     </div>
-  )
-}
+  );
+};
 
-export default ReviewSetup
+export default ReviewSetup;

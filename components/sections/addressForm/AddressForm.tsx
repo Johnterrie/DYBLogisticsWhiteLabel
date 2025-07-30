@@ -83,7 +83,7 @@ const AddressForm: React.FC<AddressFormProps> = ({ onAdd, onCancel }) => {
         </button>
         <button
           type="submit"
-          className="px-4 py-2 bg-[#FD4A09] w-[201px] h-[40px] text-white rounded hover:bg-blue-700"
+          className="px-4 py-2 bg-primary w-[201px] h-[40px] text-white rounded hover:bg-blue-700"
         >
           Add
         </button>

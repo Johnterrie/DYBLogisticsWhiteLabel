@@ -1,12 +1,12 @@
-import ReviewSetup from '../../../../components/reviewSetup/ReviewSetup'
-import React from 'react'
+import ReviewSetup from "../../../../components/reviewSetup/ReviewSetup";
+import React from "react";
 
 const page = () => {
   return (
-    <div>
-        <ReviewSetup />
-    </div>
-  )
-}
+    <section>
+      <ReviewSetup />
+    </section>
+  );
+};
 
-export default page
+export default page;

@@ -1,17 +1,15 @@
-"use client"
-import CollapseCard from '../../components/sections/collapseCard/CollapseCard'
-import PendingStatus from '../../components/sections/kycProfileHeader/PendingStatus'
-import React from 'react'
+"use client";
+import CollapseCard from "../../components/sections/collapseCard/CollapseCard";
+import KycStatus from "../profile/statusComponents/KycStatus";
+import React from "react";
 
 const BusinessInformation = () => {
-    
   return (
-    <div className=''>
-        <PendingStatus/>
-        <CollapseCard />
-        
+    <div className="">
+      <KycStatus status="pending" activeTab="profile" />
+      <CollapseCard />
     </div>
-  )
-}
+  );
+};
 
-export default BusinessInformation
+export default BusinessInformation;

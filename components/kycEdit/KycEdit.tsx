@@ -1,15 +1,15 @@
-"use client"
-import KycEditForm from '../../components/sections/kycEditForm/KycEditForm'
-import ApprovedStatus from '../../components/sections/kycProfileHeader/ApprovedStatus'
-import React from 'react'
+"use client";
+import KycEditForm from "../../components/sections/kycEditForm/KycEditForm";
+import KycStatus from "../profile/statusComponents/KycStatus";
+import React from "react";
 
 const KycEdit = () => {
   return (
     <div>
-        <ApprovedStatus />
-        <KycEditForm />
+      <KycStatus status="approved" activeTab="profile" />
+      <KycEditForm />
     </div>
-  )
-}
+  );
+};
 
-export default KycEdit
+export default KycEdit;

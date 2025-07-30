@@ -1,13 +1,12 @@
-import KycEdit from '../../../../components/kycEdit/KycEdit'
-import React from 'react'
-
+import KycEdit from "../../../../components/kycEdit/KycEdit";
+import React from "react";
 
 const page = () => {
   return (
-    <div>
-        <KycEdit />
-    </div>
-  )
-}
+    <section>
+      <KycEdit />
+    </section>
+  );
+};
 
-export default page
+export default page;

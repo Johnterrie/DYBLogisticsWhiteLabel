@@ -1,12 +1,12 @@
-import React from 'react'
-import BusinessInformation from '../../../components/businessInformation/BusinessInformation'
+import React from "react";
+import BusinessInformation from "../../../components/businessInformation/BusinessInformation";
 
 const page = () => {
   return (
-    <div>
-        <BusinessInformation />
-    </div>
-  )
-}
+    <section className="w-full p-5 flex flex-col gap-5">
+      <BusinessInformation />
+    </section>
+  );
+};
 
-export default page
+export default page;

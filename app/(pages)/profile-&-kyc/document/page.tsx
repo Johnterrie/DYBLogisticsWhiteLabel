@@ -1,15 +1,15 @@
-"use clent"
-import DocumentUploaded from '../../../../components/sections/documentUploaded/DocumentUploaded'
-import VerifiedStatus from '../../../../components/sections/kycProfileHeader/verifiedStatus/VerifiedStatus'
-import React from 'react'
+"use client";
+import DocumentUploaded from "../../../../components/sections/documentUploaded/DocumentUploaded";
+import KycStatus from "../../../../components/profile/statusComponents/KycStatus";
+import React from "react";
 
 const page = () => {
   return (
-    <div>
-        <VerifiedStatus />
-        <DocumentUploaded />
-    </div>
-  )
-}
+    <section>
+      <KycStatus status="verified" activeTab="kyc" />
+      <DocumentUploaded />
+    </section>
+  );
+};
 
-export default page
+export default page;

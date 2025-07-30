@@ -1,12 +1,12 @@
-import NewShipmentForm from '@/components/sections/newShipmentForm/NewShipmentForm'
-import React from 'react'
+import NewShipmentForm from "@/components/sections/newShipmentForm/NewShipmentForm";
+import React from "react";
 
 const page = () => {
   return (
-    <div>
-        <NewShipmentForm />
+    <div className="lg:px-10">
+      <NewShipmentForm />
     </div>
-  )
-}
+  );
+};
 
-export default page
+export default page;

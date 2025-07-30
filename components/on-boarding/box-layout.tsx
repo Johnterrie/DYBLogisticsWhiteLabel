@@ -43,7 +43,7 @@ function BoxLayout({
           </div>
         </div>
         <div className="w-[90%] md:w-[80%] flex flex-col md:flex-row items-center md:justify-between gap-3">
-          {stage !== 0 && (
+          {stage !== 0 && stage <= 5 && (
             <>
               <div className="w-full flex items-center gap-3">
                 {/* loading step */}

@@ -1,15 +1,23 @@
-"use client"
-import React, { useState } from 'react';
+"use client";
+import React, { useState } from "react";
 
-const EditUserForm = ({ user, onClose, onSave }) => {
+const EditUserForm = ({
+  user,
+  onClose,
+  onSave,
+}: {
+  user: any;
+  onClose: () => void;
+  onSave: (data: any) => void;
+}) => {
   const [formData, setFormData] = useState(user);
 
-  const handleChange = (e) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    setFormData((prev: any) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     onSave(formData); // Send updated user back
   };
@@ -51,7 +59,7 @@ const EditUserForm = ({ user, onClose, onSave }) => {
             <button
               type="button"
               onClick={onClose}
-              className="text-[#FD4A09] hover:underline"
+              className="text-primary hover:underline"
             >
               Cancel
             </button>

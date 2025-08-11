@@ -1,14 +1,24 @@
-function dashboard() {
-  return (
-    <>
-      <section className="w-full p-5">
-        <header className="">
-          {/* welcome message */}
-          <h1 className="text-lg md:text-xl font-bold">Hello Charles</h1>
-        </header>
-      </section>
-    </>
-  );
-}
+import React from "react";
+import AccountSummary from "../../../components/dashboard/accountSummary/AccountSummary";
+import ShipmentSummary from "../../../components/dashboard/shipmentSummary/ShipmentSummary";
+import DashBoardHeadLine from "../../../components/dashboard/dashboardHeadline/DashboardHeadline";
+import ActivityFeed from "../../../components/dashboard/activityFeeds/ActivityFeeds";
+import ButtonGroup from "../../../components/dashboard/buttonGroup/ButtonGroup";
 
-export default dashboard;
+const page = () => {
+  return (
+    <section className="relative w-full p-5 flex flex-col gap-5">
+      <DashBoardHeadLine />
+      <AccountSummary />
+      <ShipmentSummary />
+      <div>
+        <ActivityFeed />
+      </div>
+      <div>
+        <ButtonGroup />
+      </div>
+    </section>
+  );
+};
+
+export default page;
